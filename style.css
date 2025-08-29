@@ -1,0 +1,167 @@
+/* --- General Settings --- */
+body {
+    font-family: 'Mali', sans-serif;
+    background-color: #f4e8d8; /* สีครีมเหมือนกระดาษ */
+    color: #3c2f2f; /* สีน้ำตาลเข้ม */
+    margin: 0;
+    padding: 10px; /* เพิ่ม padding รอบนอก */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* ใช้ min-height แทน height */
+    box-sizing: border-box; /* ช่วยให้ padding ไม่ทำให้เกิด scrollbar */
+}
+
+/* --- Login Page --- */
+.login-container {
+    background: #fff;
+    padding: 20px; /* ลด padding ลงเล็กน้อย */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    border: 5px solid #6f4e37;
+    width: 100%; /* ทำให้เต็มความกว้างของหน้าจอ */
+    max-width: 400px; /* กำหนดความกว้างสูงสุด */
+    box-sizing: border-box;
+}
+.login-container h1 {
+    color: #6f4e37; /* สีน้ำตาลกาแฟ */
+    font-size: 1.8em; /* ปรับขนาดให้เหมาะสม */
+}
+.login-container input[type="text"] {
+    width: 90%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.avatar-picker {
+    margin-top: 20px;
+}
+.avatars {
+    display: flex;
+    flex-wrap: wrap; /* ทำให้ปัดขึ้นลงได้ถ้าไม่พอ */
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 24px;
+}
+.avatars label {
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+.avatars input[type="radio"] {
+    display: none;
+}
+.avatars input[type="radio"]:checked + label {
+    background-color: #f4e8d8;
+    transform: scale(1.2);
+}
+
+/* --- Chat Page --- */
+.chat-container {
+    width: 100%; /* ทำให้เต็มความกว้าง */
+    max-width: 800px;
+    height: 95vh; /* ปรับความสูงให้เกือบเต็มจอ */
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+header {
+    background: #6f4e37;
+    color: white;
+    padding: 10px 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    flex-shrink: 0; /* ไม่ให้ส่วนหัวหดตัว */
+}
+header h1 {
+    margin: 0;
+    font-size: 20px; /* ลดขนาดฟอนต์สำหรับมือถือ */
+}
+#user-list {
+    font-size: 12px;
+    opacity: 0.9;
+    white-space: nowrap; /* ไม่ให้ตัดบรรทัด */
+    overflow-x: auto; /* ถ้าชื่อยาวไปให้เลื่อนได้ */
+    padding-bottom: 5px;
+}
+.user-online {
+    margin-right: 10px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 5px;
+    border-radius: 3px;
+    display: inline-block; /* ช่วยให้การแสดงผลถูกต้อง */
+}
+
+#messages {
+    list-style-type: none;
+    margin: 0;
+    padding: 15px; /* ลด padding */
+    flex-grow: 1;
+    overflow-y: auto;
+}
+.message {
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    max-width: 80%; /* เพิ่มความกว้างสูงสุดของข้อความ */
+    border-radius: 15px;
+    background: #e8e8e8;
+    word-wrap: break-word;
+    display: flex; /* ใช้ flexbox จัดการ avatar */
+    align-items: center;
+}
+.message .avatar { font-size: 20px; margin-right: 8px; }
+.message .username { color: #6f4e37; font-weight: bold; display: block; margin-bottom: 2px; }
+.my-message {
+    background: #dcf8c6;
+    margin-left: auto;
+    flex-direction: row-reverse; /* สลับตำแหน่ง avatar */
+}
+.my-message .avatar {
+    margin-left: 8px;
+    margin-right: 0;
+}
+.system {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+#form {
+    display: flex;
+    padding: 10px;
+    border-top: 2px solid #f0f0f0;
+    flex-shrink: 0; /* ไม่ให้ส่วน form หดตัว */
+}
+#input {
+    border: 2px solid #ddd;
+    padding: 10px;
+    flex-grow: 1;
+    border-radius: 20px;
+    margin-right: 10px;
+    font-size: 16px;
+}
+#input:focus {
+    outline: none;
+    border-color: #6f4e37;
+}
+
+button {
+    background: #6f4e37;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Mali', sans-serif;
+}
+button:hover { background: #5a3f2d; }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Coffee Chat</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Welcome to Coffee Chat!</h1>
+        <p>กรุณาสร้างตัวละครของคุณก่อนเข้าร้าน</p>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="ใส่ชื่อของคุณที่นี่..." autocomplete="off" required>
+            
+            <div class="avatar-picker">
+                <p>เลือกเครื่องดื่มแก้วโปรดของคุณ:</p>
+                <div class="avatars">
+                    <label><input type="radio" name="avatar" value="☕️" required> ☕️ กาแฟร้อน</label>
+                    <label><input type="radio" name="avatar" value="🧊"> 🧊 กาแฟเย็น</label>
+                    <label><input type="radio" name="avatar" value="🍵"> 🍵 ชาเขียว</label>
+                    <label><input type="radio" name="avatar" value="🥐"> 🥐 ครัวซองต์</label>
+                    <label><input type="radio" name="avatar" value="🍰"> 🍰 เค้ก</label>
+                </div>
+            </div>
+
+            <button type="submit">เข้าไปในร้าน</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('login-form');
+        const usernameInput = document.getElementById('username');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = usernameInput.value;
+            const avatar = document.querySelector('input[name="avatar"]:checked').value;
+
+            if (username && avatar) {
+                // บันทึกข้อมูลผู้ใช้ไว้ใน sessionStorage (จะหายไปเมื่อปิดแท็บ)
+                sessionStorage.setItem('username', username);
+                sessionStorage.setItem('avatar', avatar);
+                // ส่งต่อไปยังหน้าแชท
+                window.location.href = '/index.html';
+            }
+        });
+    </script>
+</body>
+</html>

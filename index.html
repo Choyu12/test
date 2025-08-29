@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Chat Room</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <header>
+            <h1>Coffee Chat</h1>
+            <div id="user-list"></div>
+        </header>
+        <ul id="messages"></ul>
+        <form id="form" action="">
+            <input id="input" autocomplete="off" placeholder="พิมพ์ข้อความ..." />
+            <button>ส่ง</button>
+        </form>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // ดึงข้อมูลผู้ใช้จาก sessionStorage
+        const username = sessionStorage.getItem('username');
+        const avatar = sessionStorage.getItem('avatar');
+
+        // ถ้าไม่มีข้อมูลผู้ใช้ ให้กลับไปหน้า login
+        if (!username || !avatar) {
+            window.location.href = '/login.html';
+        }
+
+        const socket = io();
+
+        const messages = document.getElementById('messages');
+        const form = document.getElementById('form');
+        const input = document.getElementById('input');
+        const userList = document.getElementById('user-list');
+
+        // 1. แจ้งเซิร์ฟเวอร์ว่ามีคนใหม่เข้าร่วมพร้อมข้อมูล
+        socket.emit('new user', { username, avatar });
+
+        // 2. ส่งข้อความเมื่อกดปุ่ม
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (input.value) {
+                socket.emit('chat message', input.value);
+                input.value = '';
+            }
+        });
+
+        // 3. รับข้อความใหม่มาแสดงผล
+        socket.on('chat message', function(data) {
+            const item = document.createElement('li');
+            item.classList.add('message');
+            if (data.username === username) {
+                item.classList.add('my-message');
+            }
+            item.innerHTML = `<span class="avatar">${data.avatar}</span> <strong class="username">${data.username}</strong>: ${data.msg}`;
+            messages.appendChild(item);
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+
+        // 4. รับข้อความจากระบบ (เช่น คนเข้า/ออก)
+        socket.on('system message', function(msg) {
+            const item = document.createElement('li');
+            item.classList.add('system');
+            item.textContent = msg;
+            messages.appendChild(item);
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+
+        // 5. อัปเดตรายชื่อผู้ใช้ออนไลน์
+        socket.on('update users', function(users) {
+            userList.innerHTML = 'กำลังออนไลน์: ';
+            users.forEach(user => {
+                const userSpan = document.createElement('span');
+                userSpan.className = 'user-online';
+                userSpan.textContent = `${user.avatar} ${user.username}`;
+                userList.appendChild(userSpan);
+            });
+        });
+
+    </script>
+</body>
+</html>
